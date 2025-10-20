@@ -78,9 +78,9 @@ And that's it\! The timer application should now be running on your device or em
 
 💬 You're not alone on this journey! If you have questions, ideas, or just want to share your progress, follow us and join the conversation.
 
-- <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/github.svg" width="16" height="16" /> GitHub: [@javerage](https://github.com/javerage/)
-- <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/x.svg" width="16" height="16" /> X (Twitter): [@javerage](https://twitter.com/javerage/)
-- <img src="https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/instagram.svg" width="16" height="16" /> Instagram: [@javeragedev](https://www.instagram.com/javeragedev/)
+- <img src="https://cdn.simpleicons.org/github/blue" width="16" height="16" /> GitHub: [@javerage](https://github.com/javerage/)
+- <img src="https://cdn.simpleicons.org/x/blue" width="16" height="16" /> X (Twitter): [@javerage](https://twitter.com/javerage/)
+- <img src="https://cdn.simpleicons.org/instagram" width="16" height="16" /> Instagram: [@javeragedev](https://www.instagram.com/javeragedev/)
 
 If you find a bug or have a suggestion to improve a practice, the best way to help is by opening an "Issue" directly in this GitHub repository.
 
