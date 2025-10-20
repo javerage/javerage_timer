@@ -36,7 +36,16 @@ This separation ensures that changes in the UI do not affect the business logic,
       - `flutter_bloc`: To implement the BLoC pattern and connect state logic with the UI.
       - `equatable`: To simplify object comparisons and optimize performance by preventing unnecessary rebuilds.
   - **UI:**
-      - `wave`: To create the animated wave background.
+    - `google_fonts`: For easily using custom fonts from the Google Fonts library.
+    - `lottie`: For rendering high-quality After Effects animations.
+    - `numberpicker`: A widget for selecting a number from a scrollable list.
+    - `wave`: To create the animated wave background.
+  - **App Setup & Splash Screen:**
+    - `flutter_native_splash`: To create and manage the native splash screen for a professional app launch.
+    - `splash_master`: A helper package for implementing splash screen logic.
+  - **Testing (Dev Dependency):**
+    - `mocktail`: A popular mocking library for creating mocks in Dart tests.
+
 
 ## 🚀 Getting Started
 
