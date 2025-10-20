@@ -1,0 +1,65 @@
+# Nombre del workflow que aparecerá en la pestaña "Actions" de GitHub
+name: Build & Test Flutter App
+
+# Define los eventos que activarán este workflow
+on:
+  # Se activa al hacer push a la rama "main"
+  push:
+    branches: [ "main" ]
+  # Se activa al crear o actualizar un Pull Request dirigido a la rama "main"
+  pull_request:
+    branches: [ "main" ]
+
+# Define los trabajos (jobs) que se ejecutarán
+jobs:
+  # Nombre del trabajo. Puedes llamarlo como quieras.
+  build_and_test:
+    # El tipo de máquina virtual en la que se ejecutará el trabajo. 'ubuntu-latest' es ideal para builds de Android.
+    runs-on: ubuntu-latest
+
+    # Secuencia de pasos que componen el trabajo
+    steps:
+      # 1. Clona tu repositorio en la máquina virtual
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Configura el entorno de Flutter SDK
+      # Se utiliza la acción 'subosito/flutter-action', que es el estándar para proyectos Flutter.
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          # Usa el canal estable de Flutter para mayor fiabilidad
+          channel: 'stable'
+          # Habilita el caché para acelerar las futuras ejecuciones guardando las dependencias descargadas
+          cache: true
+
+      # 3. Instala las dependencias del proyecto
+      - name: Install dependencies
+        run: flutter pub get
+
+      # 4. Verifica que el código esté formateado correctamente
+      # Falla si algún archivo no cumple con el formato estándar de Dart/Flutter.
+      - name: Verify formatting
+        run: flutter format --output=none --set-exit-if-changed.
+
+      # 5. Analiza el código fuente en busca de errores y advertencias (linting)
+      # El flag '--fatal-infos' asegura que el workflow falle si hay advertencias, manteniendo el código más limpio.
+      - name: Analyze project source
+        run: flutter analyze --fatal-infos
+
+      # 6. Ejecuta las pruebas unitarias y de widgets
+      - name: Run tests
+        run: flutter test
+
+      # 7. (Opcional) Compila la aplicación para Android (App Bundle)
+      # Este paso verifica que la aplicación se pueda compilar correctamente para producción.
+      - name: Build Android App Bundle
+        run: flutter build appbundle --release
+
+      # 8. (Opcional) Sube el artefacto de compilación
+      # Guarda el App Bundle generado para que puedas descargarlo desde la página del workflow.
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-appbundle
+          path: build/app/outputs/bundle/release/*.aab
